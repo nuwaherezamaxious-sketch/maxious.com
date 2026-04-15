@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="KabaFresh - Digital marketplace connecting Kabale farmers to buyers. Fresh produce, fair prices, zero middlemen.">
+    <meta name="keywords" content="Kabale farmers, Uganda agriculture, digital marketplace, fresh produce, AgriTech Uganda">
+    <title>KabaFresh | Fresh from Kabale Farms to Your Table</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap');
+        :root { --primary: #15803d; }
+        body { font-family: 'Inter', system-ui, sans-serif; }
+        .heading-font { font-family: 'Space Grotesk', sans-serif; }
+        .hero-bg {
+            background: linear-gradient(rgba(21, 128, 61, 0.88), rgba(21, 128, 61, 0.88)), 
+                        url('https://source.unsplash.com/random/1920x1080/?uganda-farm') center/cover no-repeat fixed;
+        }
+        .modal { animation: modalPop 0.3s ease-out; }
+        @keyframes modalPop {
+            0% { transform: scale(0.95); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900">
+
+    <!-- NAVBAR -->
+    <nav class="bg-white border-b sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-green-700 rounded-2xl flex items-center justify-center text-white text-3xl">🌾</div>
+                <h1 class="heading-font text-3xl font-semibold text-green-700">KabaFresh</h1>
+            </div>
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#marketplace" class="hover:text-green-700 transition">Marketplace</a>
+                <a href="#how" class="hover:text-green-700 transition">How it Works</a>
+                <a href="#features" class="hover:text-green-700 transition">Features</a>
+                <a href="#message" class="hover:text-green-700 transition">Message Owner</a>
+            </div>
+            
+            <div id="auth-buttons" class="flex items-center gap-4">
+                <button onclick="showLoginModal()" class="px-6 py-2 text-sm font-medium border border-green-700 text-green-700 rounded-3xl hover:bg-green-50">Login</button>
+                <button onclick="showRegisterModal()" class="px-6 py-2 text-sm font-medium bg-green-700 text-white rounded-3xl hover:bg-green-800">Join Free</button>
+            </div>
+
+            <div id="user-profile" class="hidden items-center gap-4">
+                <div class="flex items-center gap-2 text-sm font-medium">
+                    <i class="fas fa-user-circle text-2xl text-green-700"></i>
+                    <span id="user-name-display">Nuwahereza Maxious</span>
+                </div>
+                <button onclick="goToDashboard()" class="px-6 py-2 text-sm font-medium bg-green-700 text-white rounded-3xl hover:bg-green-800">Farmer Dashboard</button>
+                <button onclick="logout()" class="text-red-600 text-sm hover:underline">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero-bg text-white py-28">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="inline-flex items-center gap-2 bg-white/20 text-white text-sm px-6 py-3 rounded-3xl mb-6">
+                <i class="fas fa-seedling"></i> Kabale • Western Uganda • Live Now
+            </div>
+            <h2 class="heading-font text-6xl md:text-7xl font-semibold leading-tight max-w-4xl mx-auto">
+                Fresh Kabale produce.<br>Direct from farmer to you.
+            </h2>
+            <p class="mt-6 text-2xl max-w-2xl mx-auto opacity-90">No middlemen. Fair prices for farmers.<br>Fresh quality guaranteed for buyers.</p>
+            
+            <div class="mt-12 flex flex-wrap justify-center gap-5">
+                <button onclick="document.getElementById('marketplace').scrollIntoView({behavior:'smooth'})" 
+                        class="px-10 py-5 bg-white text-green-700 font-semibold rounded-3xl text-xl flex items-center gap-3 hover:scale-105 transition-all shadow-xl">
+                    Browse Marketplace <i class="fas fa-arrow-right"></i>
+                </button>
+                <button onclick="showRegisterModal()" 
+                        class="px-10 py-5 border-2 border-white text-white font-semibold rounded-3xl text-xl hover:bg-white/10 transition-all">
+                    List Your Produce (Farmers)
+                </button>
+            </div>
+            
+            <div class="mt-16 flex justify-center gap-10 text-sm font-medium">
+                <div class="flex items-center gap-3"><i class="fas fa-check-circle text-green-300"></i> 12,847 kg sold this week</div>
+                <div class="flex items-center gap-3"><i class="fas fa-check-circle text-green-300"></i> 237 active Kabale farmers</div>
+                <div class="flex items-center gap-3"><i class="fas fa-check-circle text-green-300"></i> +42% average farmer income</div>
+            </div>
+            <div class="mt-6 text-xs text-white/70">Founded & Owned by Nuwahereza Maxious • WhatsApp: 0772937380</div>
+        </div>
+    </header>
+
+    <!-- PROBLEM -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="uppercase text-green-700 font-medium tracking-widest">Locally Relevant Problem</span>
+                    <h3 class="heading-font text-4xl mt-3">Kabale farmers lose 40% of harvest because they can't reach buyers</h3>
+                    <ul class="mt-8 space-y-6">
+                        <li class="flex gap-4"><i class="fas fa-times text-red-500 mt-1"></i> Middlemen take 60% of profit</li>
+                        <li class="flex gap-4"><i class="fas fa-times text-red-500 mt-1"></i> No real-time market prices</li>
+                        <li class="flex gap-4"><i class="fas fa-times text-red-500 mt-1"></i> Produce spoils before sale</li>
+                        <li class="flex gap-4"><i class="fas fa-times text-red-500 mt-1"></i> Buyers struggle to find fresh local supply</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm">
+                    <p class="italic text-gray-600">"I grow the best Irish potatoes in Kabale but end up selling to middlemen at very low prices. KabaFresh changed everything for me."</p>
+                    <p class="mt-4 font-medium">— Nuwahereza Maxious, Founder & Farmer, Kabale District</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="py-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <span class="uppercase text-green-700 font-medium tracking-widest">OUR SOLUTION</span>
+                <h3 class="heading-font text-4xl mt-3">KabaFresh Marketplace – Built for Kabale</h3>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white border border-green-100 rounded-3xl p-8 hover:border-green-700 transition">
+                    <div class="w-14 h-14 bg-green-100 text-green-700 rounded-2xl flex items-center justify-center text-4xl mb-6">📱</div>
+                    <h4 class="font-semibold text-2xl">Farmer Listing Portal</h4>
+                    <p class="mt-4 text-gray-600">Upload photos, quantity & price in under 60 seconds. Live instantly.</p>
+                </div>
+                <div class="bg-white border border-green-100 rounded-3xl p-8 hover:border-green-700 transition">
+                    <div class="w-14 h-14 bg-green-100 text-green-700 rounded-2xl flex items-center justify-center text-4xl mb-6">🛒</div>
+                    <h4 class="font-semibold text-2xl">Instant Buyer Marketplace</h4>
+                    <p class="mt-4 text-gray-600">Hotels, shops & individuals browse real-time stock and order directly.</p>
+                </div>
+                <div class="bg-white border border-green-100 rounded-3xl p-8 hover:border-green-700 transition">
+                    <div class="w-14 h-14 bg-green-100 text-green-700 rounded-2xl flex items-center justify-center text-4xl mb-6">🚚</div>
+                    <h4 class="font-semibold text-2xl">Smart Matching + Delivery</h4>
+                    <p class="mt-4 text-gray-600">AI matches buyers to nearest farmers. Boda & truck delivery in Kabale.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIVE MARKETPLACE (Original simple style - no pictures) -->
+    <section id="marketplace" class="py-20 bg-green-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <h3 class="heading-font text-4xl text-center mb-10">Live Marketplace – Kabale Fresh Produce</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8" id="product-grid"></div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how" class="py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <h3 class="heading-font text-4xl text-center mb-14">How KabaFresh Works in 4 Simple Steps</h3>
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center"><div class="mx-auto w-20 h-20 bg-green-700 text-white rounded-3xl flex items-center justify-center text-5xl mb-6">1</div><h5 class="font-semibold text-xl">Farmer Lists Produce</h5><p class="text-gray-600 mt-3">Takes 2 minutes on mobile</p></div>
+                <div class="text-center"><div class="mx-auto w-20 h-20 bg-green-700 text-white rounded-3xl flex items-center justify-center text-5xl mb-6">2</div><h5 class="font-semibold text-xl">Buyers Browse & Order</h5><p class="text-gray-600 mt-3">Real-time stock from Kabale</p></div>
+                <div class="text-center"><div class="mx-auto w-20 h-20 bg-green-700 text-white rounded-3xl flex items-center justify-center text-5xl mb-6">3</div><h5 class="font-semibold text-xl">Secure Payment</h5><p class="text-gray-600 mt-3">MTN MoMo, Airtel Money</p></div>
+                <div class="text-center"><div class="mx-auto w-20 h-20 bg-green-700 text-white rounded-3xl flex items-center justify-center text-5xl mb-6">4</div><h5 class="font-semibold text-xl">Same-Day Delivery</h5><p class="text-gray-600 mt-3">Kabale & Kampala routes</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEND MESSAGE TO OWNER -->
+    <section id="message" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="bg-green-50 rounded-3xl p-10 max-w-2xl mx-auto text-center">
+                <h3 class="heading-font text-4xl mb-3">Send Message Directly to Owner</h3>
+                <p class="text-green-700 mb-8">Nuwahereza Maxious • 0772937380</p>
+                <textarea id="custom-message" rows="4" 
+                          class="w-full px-6 py-5 border border-green-200 rounded-3xl focus:border-green-700 outline-none text-base"
+                          placeholder="Hello Nuwahereza Maxious, I would like to buy..."></textarea>
+                <button onclick="sendCustomWhatsAppMessage()" 
+                        class="mt-6 w-full py-5 bg-green-700 hover:bg-green-800 text-white rounded-3xl text-lg font-medium flex items-center justify-center gap-3">
+                    <i class="fab fa-whatsapp text-2xl"></i>
+                    SEND MESSAGE VIA WHATSAPP
+                </button>
+                <p class="text-xs text-gray-500 mt-6">Your message will open directly in WhatsApp to the owner. Perfect for buyers who want to apply or inquire instantly.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h3 class="heading-font text-4xl mb-12">What Our Users Say</h3>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-3xl shadow-sm">
+                    <p class="italic">"Sold my entire harvest of matooke in 3 days at 40% higher price!"</p>
+                    <p class="mt-8 font-medium">— Nuwahereza Maxious, Founder & Farmer, Kabale</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm">
+                    <p class="italic">"Best fresh potatoes I have ever received. Ordering is so easy."</p>
+                    <p class="mt-8 font-medium">— Lakeview Hotel, Kabale</p>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm">
+                    <p class="italic">"Finally a platform that actually helps small farmers in Western Uganda."</p>
+                    <p class="mt-8 font-medium">— Sarah K., Buyer, Kampala</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-green-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-12">
+            <div>
+                <div class="flex items-center gap-3 text-4xl mb-6"><span class="heading-font">KabaFresh</span></div>
+                <p class="text-green-200">Digital marketplace for Kabale agriculture.<br>Empowering farmers. Connecting communities.</p>
+                <p class="text-xs text-green-400 mt-8">Owned by Nuwahereza Maxious • 0772937380</p>
+            </div>
+            <div>
+                <h5 class="font-semibold mb-5 text-green-100">Platform</h5>
+                <ul class="space-y-3 text-green-200 text-sm"><li>Marketplace</li><li>Farmer Dashboard</li><li>Buyer Portal</li><li>Delivery Tracking</li></ul>
+            </div>
+            <div>
+                <h5 class="font-semibold mb-5 text-green-100">Company</h5>
+                <ul class="space-y-3 text-green-200 text-sm"><li>About KabaFresh</li><li>Impact Report</li><li>Blog</li><li>Contact</li></ul>
+            </div>
+            <div>
+                <h5 class="font-semibold mb-5 text-green-100">Get in Touch</h5>
+                <a href="https://wa.me/256772937380" target="_blank" class="text-green-200 flex items-center gap-2 hover:text-white"><i class="fab fa-whatsapp"></i> 0772937380</a>
+                <p class="text-green-200 mt-2">hello@kabafresh.ug</p>
+                <div class="flex gap-6 mt-8 text-3xl">
+                    <a href="https://wa.me/256772937380" target="_blank" class="fab fa-whatsapp cursor-pointer hover:text-green-300"></a>
+                    <i class="fab fa-x-twitter cursor-pointer hover:text-green-300"></i>
+                    <i class="fab fa-facebook cursor-pointer hover:text-green-300"></i>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-green-300 text-xs mt-12">
+            © 2026 KabaFresh Uganda • Built as part of ENT3251 Project • All rights reserved
+        </div>
+    </footer>
+
+    <!-- MODALS -->
+    <div id="login-modal" onclick="if(event.target===this)hideModals()" class="hidden fixed inset-0 bg-black/70 z-[9999] flex items-center justify-center">
+        <div class="modal bg-white rounded-3xl max-w-md w-full mx-4 p-8">
+            <h3 class="text-3xl font-semibold text-center mb-8">Welcome back to KabaFresh</h3>
+            <div class="space-y-6">
+                <div>
+                    <label class="text-sm font-medium block mb-2">Phone Number</label>
+                    <input type="tel" id="login-phone" value="0772937380" class="w-full px-6 py-4 border rounded-3xl focus:border-green-700 outline-none">
+                </div>
+                <div>
+                    <label class="text-sm font-medium block mb-2">PIN (any 4 digits for demo)</label>
+                    <input type="password" id="login-pin" value="1234" class="w-full px-6 py-4 border rounded-3xl focus:border-green-700 outline-none">
+                </div>
+                <button onclick="performLogin()" class="w-full py-5 bg-green-700 text-white rounded-3xl text-lg font-medium hover:bg-green-800">Login as Farmer</button>
+            </div>
+            <button onclick="hideModals()" class="mt-6 text-gray-400 hover:text-gray-600 text-sm w-full">Close</button>
+        </div>
+    </div>
+
+    <div id="register-modal" onclick="if(event.target===this)hideModals()" class="hidden fixed inset-0 bg-black/70 z-[9999] flex items-center justify-center">
+        <div class="modal bg-white rounded-3xl max-w-md w-full mx-4 p-8">
+            <h3 class="text-3xl font-semibold text-center mb-8">Join KabaFresh – Free</h3>
+            <div class="space-y-6">
+                <button onclick="selectUserType('farmer')" class="w-full py-6 border-2 border-green-700 text-green-700 hover:bg-green-50 rounded-3xl flex items-center justify-center gap-3 text-xl font-medium">
+                    <span class="text-3xl">🌾</span> I am a Farmer (Nuwahereza Maxious)
+                </button>
+                <button onclick="selectUserType('buyer')" class="w-full py-6 border-2 border-green-700 text-green-700 hover:bg-green-50 rounded-3xl flex items-center justify-center gap-3 text-xl font-medium">
+                    <span class="text-3xl">🛒</span> I am a Buyer – Chat Directly with Owner
+                </button>
+            </div>
+            <button onclick="hideModals()" class="mt-8 text-gray-400 hover:text-gray-600 text-sm w-full">Close</button>
+        </div>
+    </div>
+
+    <script>
+        function populateMarketplace() {
+            const products = [
+                { name: "Irish Potatoes (50kg)", price: "UGX 120,000", location: "Kabale Central", qty: "Available now", emoji: "🥔" },
+                { name: "Matooke Bunch (large)", price: "UGX 8,500", location: "Muko Sub-county", qty: "42 bunches", emoji: "🍌" },
+                { name: "Fresh Carrots (20kg)", price: "UGX 45,000", location: "Rubanda", qty: "Available now", emoji: "🥕" },
+                { name: "Red Beans (25kg)", price: "UGX 95,000", location: "Kabale", qty: "In stock", emoji: "🫘" }
+            ];
+           
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = products.map(p => `
+                <div class="bg-white rounded-3xl overflow-hidden shadow hover:shadow-xl transition">
+                    <div class="h-40 bg-gradient-to-br from-green-100 to-amber-100 flex items-center justify-center text-7xl">${p.emoji}</div>
+                    <div class="p-6">
+                        <h5 class="font-semibold">${p.name}</h5>
+                        <p class="text-green-700 text-2xl font-bold mt-1">${p.price}</p>
+                        <p class="text-sm text-gray-500">${p.location}</p>
+                        <p class="text-xs bg-green-100 text-green-700 inline-block px-3 py-1 rounded-3xl mt-4">${p.qty}</p>
+                        <button onclick="buyNow('${p.name}')" class="mt-6 w-full py-3 bg-green-700 text-white rounded-3xl text-sm font-medium hover:bg-green-800">Order Now</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function buyNow(name) {
+            alert(`✅ Order placed for ${name}!\n\nThank you! Your order has been sent to Nuwahereza Maxious.`);
+        }
+
+        function showLoginModal() {
+            hideModals();
+            document.getElementById('login-modal').classList.remove('hidden');
+            document.getElementById('login-modal').classList.add('flex');
+        }
+
+        function showRegisterModal() {
+            hideModals();
+            document.getElementById('register-modal').classList.remove('hidden');
+            document.getElementById('register-modal').classList.add('flex');
+        }
+
+        function performLogin() {
+            hideModals();
+            setTimeout(() => {
+                document.getElementById('auth-buttons').classList.add('hidden');
+                document.getElementById('user-profile').classList.remove('hidden');
+                document.getElementById('user-profile').classList.add('flex');
+                alert("✅ Login successful!\n\nWelcome back, Nuwahereza Maxious!");
+                goToDashboard();
+            }, 400);
+        }
+
+        function selectUserType(type) {
+            hideModals();
+            setTimeout(() => {
+                if (type === 'buyer') {
+                    const whatsappLink = "https://wa.me/256772937380?text=Hello%20Nuwahereza%20Maxious%2C%20I%20would%20like%20to%20buy%20fresh%20produce%20from%20KabaFresh!";
+                    alert("🛒 Buyer login successful!\n\nConnecting you directly to the owner...");
+                    window.open(whatsappLink, '_blank');
+                } else {
+                    document.getElementById('auth-buttons').classList.add('hidden');
+                    document.getElementById('user-profile').classList.remove('hidden');
+                    document.getElementById('user-profile').classList.add('flex');
+                    alert("🎉 Registration successful!\n\nWelcome, Nuwahereza Maxious!");
+                    goToDashboard();
+                }
+            }, 600);
+        }
+
+        function sendCustomWhatsAppMessage() {
+            const messageBox = document.getElementById('custom-message');
+            let msg = messageBox.value.trim() || "Hello Nuwahereza Maxious, I would like to buy fresh produce from KabaFresh!";
+            window.open(`https://wa.me/256772937380?text=${encodeURIComponent(msg)}`, '_blank');
+            messageBox.value = "";
+        }
+
+        function goToDashboard() {
+            alert("🚀 You are now in the Farmer Dashboard (demo)");
+            document.getElementById('marketplace').scrollIntoView({behavior:'smooth'});
+        }
+
+        function logout() {
+            document.getElementById('user-profile').classList.add('hidden');
+            document.getElementById('user-profile').classList.remove('flex');
+            document.getElementById('auth-buttons').classList.remove('hidden');
+            alert("👋 You have been logged out.");
+        }
+
+        function hideModals() {
+            document.querySelectorAll('.fixed.inset-0').forEach(modal => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            });
+        }
+
+        // Initialize
+        window.onload = () => {
+            populateMarketplace();
+            console.log('%c✅ KabaFresh website ready for ENT3251!', 'color:#15803d; font-size:16px; font-weight:bold');
+        };
+    </script>
+</body>
+</html>
